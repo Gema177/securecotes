@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>REAL VIZUALISATION — Zone Côtière de POINTE-Noire</title>
-<meta name="description" content="REAL VIZUALISATION — Cartographie, ODD, mangroves & résilience côtière. Conçu par Solution Express — MOUTSOU Jaurès." />
+<meta name="description" content="REAL VIZUALISATION — Cartographie, solutions, mangroves & résilience côtière. Conçu par Solution Express — MOUTSOU Jaurès." />
 <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
 <style>
 /* ---------------------------
@@ -37,7 +37,7 @@ a{color:var(--accent)}
 .kicker{color:var(--accent2);font-weight:700}
 /* gallery */
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
-.thumb{position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);background:#022f31;min-height:110px}
+.thumb{position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);background:#022f31;min-height:110px; cursor:pointer;}
 .thumb img{width:100%;height:110px;object-fit:cover;display:block;transition:transform .28s ease}
 .thumb:hover img{transform:scale(1.04)}
 .label{position:absolute;left:8px;bottom:8px;background:linear-gradient(90deg,rgba(0,0,0,0.45),rgba(0,0,0,0.2));padding:6px 8px;border-radius:8px;font-size:12px;color:#eafcff}
@@ -50,8 +50,8 @@ a{color:var(--accent)}
 .lb-controls{position:absolute;left:20px;right:20px;top:50%;display:flex;justify-content:space-between;transform:translateY(-50%)}
 .lb-btn{background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.04);color:#eafcff;padding:10px;border-radius:10px;cursor:pointer}
 /* map */
-#map{height:420px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);overflow:hidden}
-.map-legend{margin-top:8px; display:flex; gap:12px; font-size:13px; color:var(--muted);}
+#map{height:520px; /* AUGMENTATION DE LA HAUTEUR */ border-radius:10px;border:1px solid rgba(255,255,255,0.03);overflow:hidden}
+.map-legend{margin-top:8px; display:flex; flex-wrap: wrap; gap:12px; font-size:13px; color:var(--muted);}
 .legend-item::before{content:''; display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; border:1px solid rgba(255,255,255,0.1); transform:translateY(1px);}
 .legend-exposed::before{background:#f06a6a}
 .legend-unconstructible::before{background:#585858}
@@ -70,9 +70,6 @@ a{color:var(--accent)}
 .btn:hover{filter:brightness(1.1)}
 .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:#dffaff}
 .small-muted{font-size:12px;color:var(--muted)}
-/* ODD badges */
-.odd-row{display:flex;gap:8px;align-items:center;margin-top:8px}
-.odd{width:48px;height:48px;border-radius:8px;background:linear-gradient(180deg,#013b45,#025d6b);display:flex;align-items:center;justify-content:center;font-weight:700;color:#eaffff}
 /* forms */
 .form-group{margin-bottom:10px}
 .form-group label{display:block;margin-bottom:4px;font-size:13px;color:#dffaff}
@@ -84,8 +81,15 @@ details{margin-top:10px; padding:0; border-radius:12px; overflow:hidden;}
 details > summary{padding:10px 14px; background:rgba(0,0,0,0.1); border:1px solid rgba(255,255,255,0.03); border-radius:10px; cursor:pointer; font-weight:700; color:var(--accent); outline:none;}
 details > summary:hover{background:rgba(0,0,0,0.2);}
 details[open] > summary{border-radius:10px 10px 0 0; margin-bottom: 1px;}
-/* responsiveness */
-@media (max-width:980px){.wrapper{grid-template-columns:1fr;padding:10px}.chat-log{height:220px}#map{height:300px}}
+/* responsiveness (AJUSTEMENTS POUR MOBILE) */
+@media (max-width:980px){
+  .wrapper{grid-template-columns:1fr;padding:10px}
+  .header{padding:10px 12px; flex-direction:column; align-items:flex-start;}
+  .nav{justify-content:space-around; width:100%;}
+  .nav a{font-size:12px; padding:6px 8px;}
+  .chat-log{height:220px} /* Réduction de la hauteur du chat pour mobile */
+  #map{height:320px; /* Réduction de la hauteur de la carte sur mobile pour laisser de la place au contenu */ }
+}
 </style>
 </head>
 <body>
@@ -125,7 +129,6 @@ details[open] > summary{border-radius:10px 10px 0 0; margin-bottom: 1px;}
 
   <nav class="nav" role="navigation" aria-label="Navigation principale">
     <a href="#accueil">Accueil</a>
-    <a href="#odd">ODD</a>
     <a href="#cartes">Cartes</a>
     <a href="#graphes">Graphes</a>
     <a href="#photos">Photos</a>
@@ -147,56 +150,40 @@ details[open] > summary{border-radius:10px 10px 0 0; margin-bottom: 1px;}
           </div>
           <div class="small">Cartographie Prédictive • Outil de Simulation • Assistant IA Vocal</div>
       </div>
-      <p style="margin-top:10px">
-          **REAL VIZUALISATION** est une plateforme décisionnelle intégrée conçue pour l'adaptation aux changements climatiques sur la Zone Côtière de POINTE-Noire. Elle présente des **solutions concrètes et quantifiables**, éliminant le contexte théorique pour une action rapide. Placez les fichiers (carte1.jpg, photo1.jpg, graphe1.png) dans le même dossier pour une utilisation complète.
+      
+      <p style="margin-top:10px; font-size:15px;">
+          **REAL VIZUALISATION** propose trois solutions clés et quantifiables pour la résilience côtière : la **Restauration Écosystémique** (Mangroves), la **Planification du Risque (2037)** et un **Système d'Alerte Précoce (SAP)** dynamique.
+      </p>
+      <p class="small">
+          Utilisez l'outil de simulation (à droite) pour quantifier l'impact du reboisement sur le recul littoral.
       </p>
       
-      <hr style="border-color:rgba(255,255,255,0.05); margin:14px 0"/>
-      
-      <div>
-          <h3 class="h2" style="font-size:16px; margin-top:0px; margin-bottom:6px; color:var(--accent)">NOS SOLUTIONS CLÉS : RESTAURATION, PLANIFICATION ET ALERTE</h3>
+      <details>
+        <summary>Cliquez pour afficher les détails complets et la méthodologie</summary>
+        <div style="padding:14px 0 0 0;">
+          <h3 class="h2" style="font-size:16px; margin-top:0px; margin-bottom:6px; color:var(--accent)">DÉTAILS DES SOLUTIONS CLÉS</h3>
           <p class="small">
             Le cœur de notre plateforme est l'action, articulée autour de trois outils majeurs :
             <ul class="small" style="margin-top:4px; padding-left:20px;">
-              <li>**Restauration Écosystémique & Quantification :** Le **reboisement des mangroves** est la solution douce prioritaire. L'**Outil de Simulation (à droite)** permet de calculer précisément la réduction de l'érosion (cm/an) induite par cette action (ODD 14 & 15).</li>
-              <li>**Planification Urbaine du Risque :** La **Zone Inconstructible (2037)** (couche grise sur la carte) est une limite réglementaire issue de la modélisation prédictive. Elle permet de geler l'expansion urbaine dans les zones de futur aléa fort.</li>
-              <li>**Alerte Active et Localisée :** Le **Système d'Alerte Précoce (SAP)** est dynamique : en cas de niveau **ROUGE** (ex: marée critique), il **surligne la Zone Exposée** directement sur la carte pour une intervention et une évacuation immédiates.</li>
+              <li>**Restauration Écosystémique :** Le **reboisement des mangroves** (couche verte sur la carte) est la solution douce prioritaire. L'**Outil de Simulation (à droite)** permet de calculer l'atténuation d'érosion induite par cette action.</li>
+              <li>**Planification Urbaine du Risque :** La **Zone Inconstructible (2037)** (couche grise sur la carte) est une limite réglementaire issue de la modélisation prédictive.</li>
+              <li>**Alerte Active et Localisée :** Le **Système d'Alerte Précoce (SAP)** est dynamique et **surligne la Zone Exposée** (couche rouge/orange) directement sur la carte pour une intervention immédiate.</li>
             </ul>
           </p>
-      </div>
-    </section>
-
-    <section id="odd" class="card" style="margin-top:14px">
-      <h2 class="h2">ODD & Inclusion</h2>
-      <div class="odd-row">
-        <div class="odd">13</div>
-        <div><strong>ODD 13</strong> — Lutte contre les changements climatiques (adaptation littorale)</div>
-      </div>
-      <div class="odd-row">
-        <div class="odd">14</div>
-        <div><strong>ODD 14</strong> — Vie aquatique (protection des mangroves et habitats marins)</div>
-      </div>
-      <div class="odd-row">
-        <div class="odd">15</div>
-        <div><strong>ODD 15</strong> — Vie terrestre (préservation & restauration des zones humides)</div>
-      </div>
-      <div class="odd-row" style="margin-top:10px">
-        <div class="odd" style="background:linear-gradient(180deg,#ffb84d,#ff9a3c)">11</div>
-        <div><strong>ODD 11</strong> — Villes et communautés durables (résilience urbaine côtière & inclusion)</div>
-      </div>
-      <div style="margin-top:10px">
-        <h3 style="margin:6px 0">Inclusion & participation</h3>
-        <p class="small">La réussite des actions (reboisement, surveillance) dépend d'une inclusion réelle : gouvernance locale, formation des communautés, emplois verts et transparence des données. Le site favorise le partage de données et la co-conception des solutions.</p>
-      </div>
-
-      <div style="margin-top:12px">
-        <h3 style="margin:6px 0">Importance vitale du reboisement des mangroves</h3>
-        <ul class="small">
-          <li>Les mangroves piègent sédiments et réduisent l'énergie des vagues, ralentissant le recul du trait de côte.</li>
-          <li>Restauration comportementale : implique les pêcheries locales et renforce les services écosystémiques.</li>
-          <li>Mesures complémentaires : digues ciblées, planification du littoral et surveillance participative.</li>
-        </ul>
-      </div>
+          <hr style="border-color:rgba(255,255,255,0.05); margin:14px 0"/>
+          <p class="small">
+            **Contexte de l'Urgence :** La Zone Côtière de POINTE-Noire est confrontée à une accélération sans précédent du recul du littoral, particulièrement au niveau du Cirque d'Érosion. Les données climatiques (voir Graphes) confirment une corrélation entre les cycles de précipitations et les épisodes érosifs les plus marqués.
+          </p>
+          <h4 style="margin:10px 0 6px 0; color:var(--accent2); font-size:14px;">Pilier 1 : La Modélisation Prédictive (2037)</h4>
+          <p class="small">
+            En utilisant la bathymétrie, l'altimétrie et les tendances d'érosion passées (Cartes 11-12), nos modèles (Cartes 13-16) ont permis de projeter l'extension de l'aléa 'Très Fort' pour 2037. Cette prévision est la base de la **Zone Inconstructible** (couche grise sur la carte).
+          </p>
+          <h4 style="margin:10px 0 6px 0; color:var(--accent2); font-size:14px;">Pilier 2 : Solutions Fondées sur la Nature (Mangroves)</h4>
+          <p class="small">
+            Le reboisement ciblé de **mangroves** (couche verte) est la meilleure approche douce. L'**Outil de Simulation** attache une valeur quantifiable à cette action (ex: X cm/an d'érosion évitée), facilitant l'accès aux financements.
+          </p>
+        </div>
+      </details>
     </section>
 
     <section id="cartes" class="card" style="margin-top:14px">
@@ -419,10 +406,15 @@ Permission is hereby granted, free of charge, to any person obtaining a copy...
 /* ============================
    CONFIGURATION (MODIFIABLE)
    ============================ */
-const IMAGE_PREFIX = '';
-const PREFIXES = ['', './', IMAGE_PREFIX, 'images/','medias/','assets/','img/','cartes/','photos/'];
-const API_ENDPOINT = '';
-const API_KEY = '';
+// Assure la compatibilité en ligne.
+const ASSET_PATHS = [
+  './', 
+  'images/',
+  'img/',
+  'cartes/',
+  'photos/',
+  'graphes/'
+];
 
 /* ============================
    UTIL: resolve a filename by trying prefixes
@@ -431,10 +423,12 @@ function resolveFile(name){
   return new Promise((resolve)=>{
     let i = 0;
     function attempt(){
-      if(i >= PREFIXES.length){ resolve(null); return; }
-      const url = PREFIXES[i] + name;
+      if(i >= ASSET_PATHS.length){ resolve(null); return; }
+      const url = ASSET_PATHS[i] + name;
       const img = new Image();
+      // On success, we resolve the final working URL
       img.onload = ()=> resolve(url);
+      // On error, we try the next path
       img.onerror = ()=> { i++; attempt(); };
       img.src = url;
     }
@@ -671,7 +665,7 @@ function loadPredictiveLayers() {
             fillColor: '#6ef2c5'
         },
         onEachFeature: (feature, layer) => {
-            layer.bindPopup(`<strong>${feature.properties.name}</strong><br/>Priorité ODD 14 & 15. Surface estimée : ${(layer.getBounds().getNorthEast().distanceTo(layer.getBounds().getSouthWest()) / 1000).toFixed(2)} km²`);
+            layer.bindPopup(`<strong>${feature.properties.name}</strong><br/>Priorité pour les solutions fondées sur la nature. Surface estimée : ${(layer.getBounds().getNorthEast().distanceTo(layer.getBounds().getSouthWest()) / 1000).toFixed(2)} km²`);
         }
     }).addTo(map);
 
@@ -685,7 +679,7 @@ function loadPredictiveLayers() {
             dashArray: '5, 5'
         },
         onEachFeature: (feature, layer) => {
-            layer.bindPopup(`<strong>${feature.properties.name}</strong><br/>Aléa Fort / Recul littoral 2037. Interdiction d'urbanisation (Planification ODD 11).`);
+            layer.bindPopup(`<strong>${feature.properties.name}</strong><br/>Aléa Fort / Recul littoral 2037. Interdiction d'urbanisation (Planification du risque).`);
         }
     }).addTo(map);
 
@@ -789,7 +783,7 @@ document.getElementById('mangrove-sim-form').addEventListener('submit', (e) => {
       de recul évité sur la zone reboisée.
       <br><span class="small-muted">
       Soit une réduction de l'érosion côtière de <strong>${percentageReduction}%</strong> pour l'horizon ${years} ans.<br>
-      Taux d'érosion ajusté : ${finalErosionRate} cm/an. (ODD 15)
+      Taux d'érosion ajusté : ${finalErosionRate} cm/an.
       </span>
     `;
     resultEl.style.display = 'block';
@@ -802,7 +796,7 @@ document.getElementById('mangrove-sim-form').addEventListener('submit', (e) => {
 const chatLog = document.getElementById('chat-log');
 const chatInput = document.getElementById('chat-input');
 const chatSend = document.getElementById('chat-send');
-const chatVoice = document.getElementById('chat-voice'); // NEW ELEMENT
+const chatVoice = document.getElementById('chat-voice'); 
 const roleSelect = document.getElementById('role-select');
 
 let memory = { general:[], jury:[], experts:[], communes:[], populations:[] };
@@ -838,32 +832,32 @@ function pushMemory(role, text){
 function localReply(role, userText){
   const t = (userText||'').toLowerCase();
   
-  // NOUVEAU: Interaction SAP / Cartes Prédictives
+  // Interaction SAP / Cartes Prédictives
   if(/sap|alerte|rouge|exposition|inconstructible/.test(t)){
     return "**SAP (Système d'Alertes Précoce) & Cartes Prédictives** : Le SAP interagit directement avec la carte ! Lorsque le risque est critique (alerte **ROUGE**), la **Zone Exposée/Alerte** (couche rouge/orange sur la carte) est automatiquement surlignée pour visualiser le danger immédiat et les zones à évacuer. La couche **Zone Inconstructible (2037)** (grise) est issue de notre modélisation prédictive (Cartes 15-16) et définit les limites d'urbanisation future. La couche **Zone à Reboiser** (verte) montre la zone d'intervention prioritaire pour les solutions douces. L'ensemble est un outil de planification et d'alerte en temps (semi-)réel.";
   }
 
   // UNIQUE FEATURE: Simulation Tool
   if(/simulation|calcul|surface|reboisement|impact|hectare/.test(t)){
-    return "**Outil de Simulation d'Atténuation (Unique)** : Notre module (section 'Outil Unique' à droite) permet de modéliser l'efficacité du reboisement. Par exemple, planter **1.5 Ha** de mangroves sur 10 ans pourrait réduire le recul du littoral de **1.8 cm/an** sur la zone concernée, un indicateur crucial pour le financement et la planification. Il transforme l'approche douce en donnée quantifiable. (ODD 17 : Partenariats de financement).";
+    return "**Outil de Simulation d'Atténuation (Unique)** : Notre module (section 'Outil Unique' à droite) permet de modéliser l'efficacité du reboisement. Par exemple, planter **1.5 Ha** de mangroves sur 10 ans pourrait réduire le recul du littoral de **1.8 cm/an** sur la zone concernée, un indicateur crucial pour le financement et la planification.";
   }
 
   // CORRELATION - NEW LOGIC BASED ON GRAPHES/MAPS
   if(/corrélation|précipitation|marée|érosion|climat|ombrothermique/.test(t)){
-    return "**Corrélation Climatique - Érosion (Analyse des Graphes Ombrothermiques 1990-2017 & Cartes)** : Nos données suggèrent une corrélation profonde : les **périodes de forte érosion** coïncident avec des **cycles de précipitations accrues** (observables sur les Graphes 2 & 3 vs Graphe 1). L'augmentation des précipitations augmente le ruissellement terrestre et la saturation des sols, fragilisant les berges et accélérant l'incision des ravines vers la côte. Combiné à la **montée de la marée** (Carte 10), cela crée un effet de 'pince' hydraulique qui déstabilise le trait de côte, surtout dans le Cirque d'érosion (Cartes 5-9). Le réchauffement (températures élevées sur les Graphes) favorise également l'évaporation et le stress hydrique des écosystèmes, rendant les mangroves moins résilientes. C'est une synergie de facteurs climatiques qui alimente l'urgence de l'ODD 13.";
+    return "**Corrélation Climatique - Érosion (Analyse des Graphes Ombrothermiques 1990-2017 & Cartes)** : Nos données suggèrent une corrélation profonde : les **périodes de forte érosion** coïncident avec des **cycles de précipitations accrues** (observables sur les Graphes 2 & 3 vs Graphe 1). L'augmentation des précipitations augmente le ruissellement terrestre et la saturation des sols, fragilisant les berges et accélérant l'incision des ravines vers la côte. Combiné à la **montée de la marée** (Carte 10), cela crée un effet de 'pince' hydraulique qui déstabilise le trait de côte, surtout dans le Cirque d'érosion (Cartes 5-9). Le réchauffement (températures élevées sur les Graphes) favorise également l'évaporation et le stress hydrique des écosystèmes.";
   }
   
-  // NEW: Technical Data (NDVI, Bathymetry)
+  // Technical Data (NDVI, Bathymetry)
   if(/ndvi|ndwi|mangroves|santé|bathymétrie|fond marin|vagues/.test(t)){
-    return "**Données Hyper-Locales (NDVI/Bathymétrie)** : Nous utilisons des indices de végétation par différence normalisée (**NDVI** et **NDWI**) pour suivre la **santé et la densité des mangroves** (couche verte sur la carte - ODD 14/15). L'intégration de la **bathymétrie** (profondeur des fonds marins) est cruciale, car elle détermine la façon dont les vagues et le transport sédimentaire affectent le littoral, affinant nos modèles prédictifs. La couche **Zone Inconstructible (2037)** est le résultat direct de cette modélisation.";
+    return "**Données Hyper-Locales (NDVI/Bathymétrie)** : Nous utilisons des indices de végétation par différence normalisée (**NDVI** et **NDWI**) pour suivre la **santé et la densité des mangroves** (couche verte sur la carte). L'intégration de la **bathymétrie** (profondeur des fonds marins) est cruciale, car elle détermine la façon dont les vagues et le transport sédimentaire affectent le littoral, affinant nos modèles prédictifs. La couche **Zone Inconstructible (2037)** est le résultat direct de cette modélisation.";
   }
   
-  // NEW: Dynamic Coastline
+  // Dynamic Coastline
   if(/vue|dynamique|2000|2024|trait de côte/.test(t)){
-    return "L'outil de **Basculement de Vue du Trait de Côte** (près de la carte) permet une visualisation directe et irréfutable du recul du littoral. Il compare l'étendue actuelle (2024) à une vue passée (2000), démontrant la nécessité d'une intervention immédiate. C'est un outil de sensibilisation clé (ODD 11).";
+    return "L'outil de **Basculement de Vue du Trait de Côte** (près de la carte) permet une visualisation directe et irréfutable du recul du littoral. Il compare l'étendue actuelle (2024) à une vue passée (2000). C'est un outil de sensibilisation clé.";
   }
   
-  // NOUVEAU: SOURCES / CRÉDITS
+  // SOURCES / CRÉDITS
   if(/source|crédit|référence|professeur|anac|google earth|campus/.test(t)){
     return "**Sources des Données & Références :** Ce projet s'appuie sur des données de l'**ANAC Pointe-Noire**, des travaux des **Professeurs Leonard SITOU, Anice Brice MAYIMA, Docteur Denis NGOMA MBOUMBOU**, des images **Google Earth Pro**, et des fonds cartographiques **OpenStreetMap**. L'expertise scientifique est enrichie par la veille du **Campus mondial de la mer**.";
   }
@@ -878,7 +872,7 @@ function localReply(role, userText){
     return "En tant qu'expert, analysez la cinématique de l'érosion et proposez des scénarios alternatifs de recharge sédimentaire, au-delà du reboisement pur. La bathymétrie et les données NDVI sont des facteurs clés. La zone à reboiser (couche verte) est là où le potentiel de restauration est le plus élevé.";
   }
   if(role === 'communes'){
-    if(/gouvernance|financement|propriété/.test(t)) return "La gouvernance des actions (ODD 11) doit être décentralisée. Nous recommandons un fonds d'adaptation local. Le tracé de la **Zone Inconstructible (2037)** est le périmètre légal à intégrer dans le Plan Local d'Urbanisme (PLU) côtier. Le **SAP dynamique** (avec surlignage de la zone exposée) est l'outil de gestion de crise qui nécessite un plan de communication clair pour les populations. Les données ANAC et les études des Professeurs soutiennent la légitimité de nos propositions.";
+    if(/gouvernance|financement|propriété/.test(t)) return "La gouvernance des actions doit être décentralisée. Nous recommandons un fonds d'adaptation local. Le tracé de la **Zone Inconstructible (2037)** est le périmètre légal à intégrer dans le Plan Local d'Urbanisme (PLU) côtier. Le **SAP dynamique** (avec surlignage de la zone exposée) est l'outil de gestion de crise qui nécessite un plan de communication clair pour les populations. Les données ANAC et les études des Professeurs soutiennent la légitimité de nos propositions.";
     return "Comment les élus peuvent-ils mobiliser les budgets pour les projets de reboisement ? (Réponse : Via la quantification des bénéfices de l'approche douce (Mangroves) par l'outil de simulation pour convaincre les bailleurs de fonds, et l'intégration des couches prédictives (Inconstructible/Reboiser) dans les outils réglementaires).";
   }
   if(role === 'populations'){
@@ -888,10 +882,7 @@ function localReply(role, userText){
 
   // GENERIC FALLBACK
   if(/mangrov|rebois|plant|plantation/.test(t)){
-    return "Les mangroves réduisent l'énergie des vagues, fixent les sédiments. Notre **Outil de Simulation** (à droite) quantifie l'impact du reboisement. La couche **Zone à Reboiser** sur la carte indique la zone d'intervention prioritaire pour ce type de solution. (ODD 13/14/15).";
-  }
-  if(/odds?|inclusion|participation/.test(t)){
-    return "Les ODD essentiels ici : 13 (climat), 14 (vie aquatique), 15 (vie terrestre), 11 (villes durables) et 17 (partenariats). L'inclusion implique formation, participation financière et gouvernance partagée des actions.";
+    return "Les mangroves réduisent l'énergie des vagues, fixent les sédiments. Notre **Outil de Simulation** (à droite) quantifie l'impact du reboisement. La couche **Zone à Reboiser** sur la carte indique la zone d'intervention prioritaire pour ce type de solution.";
   }
   if(/critère|présent/.test(t)){
     return "Conseils pour la présentation : mettez en avant l'**Outil de Simulation d'Atténuation**, la **Vue Dynamique** et le **SAP actif avec interaction cartographique** (couche rouge/orange). Structurez la démo (contexte, données & méthodes, résultats, scénarios d'atténuation), fournissez métadonnées complètes et un README reproduit. Durée cible : 10–15 minutes. N'oubliez pas les sources en bas de page.";
@@ -909,9 +900,6 @@ async function sendChat(){
   pushMemory(role, text);
   chatInput.value = '';
   const typingEl = appendTyping();
-
-  // API call logic (omitted for brevity, using localReply directly as per request)
-  // ...
 
   // use local fallback
   const reply = localReply(role, text);
